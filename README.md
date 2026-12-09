@@ -1,13 +1,9 @@
 # Air Ticket Reservation System (Part 3)
 
 ## Setup
-1. Make sure the `air_ticket` database from Part 2 exists in MySQL.
-2. `pip install -r requirements.txt`
-3. Open `app.py` and put your MySQL username/password in `DB_CONFIG`.
-4. `python app.py`, then open http://127.0.0.1:5000
+1. Have an `air_ticket` database (our is from Part 2 and exists in MySQL)
+2. Open `app.py` and put your own MySQL username/password in `DB_CONFIG`.
 
-Note: login checks `password = md5(...)`. Users inserted in Part 2 have fake
-passwords, so register a new customer/staff through the site to log in.
 
 ## Files
 | File | What it does |
