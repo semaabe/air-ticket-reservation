@@ -1,24 +1,22 @@
 """
 Air Ticket Reservation System - Part 3 (Flask)
-
-Run:  python app.py      then open http://127.0.0.1:5000
-Edit DB_CONFIG below to match your own MySQL username/password.
 """
 import hashlib
 from datetime import date
 from functools import wraps
+import os
 
 import pymysql
 from flask import Flask, flash, redirect, render_template, request, session, url_for
 
 app = Flask(__name__)
-app.secret_key = "change-this-to-any-random-string"
+app.secret_key = os.environ.get("SECRET_KEY") or os.urandom(24)
 
 DB_CONFIG = {
-    "host": "localhost",
-    "user": "root",          # your MySQL username
-    "password": "",          # your MySQL password
-    "database": "air_ticket",
+    "host": os.environ.get("DB_HOST", "localhost"),
+    "user": os.environ.get("DB_USER", "root"),
+    "password": os.environ.get("DB_PASSWORD", ""),
+    "database": os.environ.get("DB_NAME", "air_ticket"),
     "cursorclass": pymysql.cursors.DictCursor,
 }
 
@@ -27,7 +25,6 @@ def get_db():
 
 
 def query(sql, params=(), one=False):
-    """Run a SELECT with a prepared (parameterized) statement."""
     conn = get_db()
     try:
         with conn.cursor() as cur:
@@ -38,7 +35,6 @@ def query(sql, params=(), one=False):
 
 
 def execute(sql, params=()):
-    """Run an INSERT/UPDATE/DELETE with a prepared statement."""
     conn = get_db()
     try:
         with conn.cursor() as cur:
@@ -53,7 +49,6 @@ def md5(text):
 
 
 def customer_required(view):
-    """Allow only logged-in customers; re-checks the DB, not just the session."""
     @wraps(view)
     def wrapped(*args, **kwargs):
         email = session.get("username")
@@ -69,7 +64,6 @@ def customer_required(view):
 
 
 def staff_required(view):
-    """Allow only logged-in airline staff; airline is read from the DB."""
     @wraps(view)
     def wrapped(*args, **kwargs):
         username = session.get("username")
@@ -101,7 +95,6 @@ SEARCH_SQL = """
       AND TIMESTAMP(f.departure_date, f.departure_time) > NOW()
     ORDER BY f.departure_time
 """
-
 
 def search_flights(source, dest, dep_date):
     return query(SEARCH_SQL, (source, source, dest, dest, dep_date))
@@ -142,7 +135,6 @@ def register_customer():
         flash("Registration successful. Please log in.")
         return redirect(url_for("login"))
     return render_template("register_customer.html", form={})
-
 
 @app.route("/register/staff", methods=["GET", "POST"])
 def register_staff():
@@ -199,10 +191,6 @@ def logout():
     session.clear()
     return render_template("goodbye.html")
 
-
-# ------------------------------------------------------------------
-# Customer home: future flights the customer has purchased
-# ------------------------------------------------------------------
 @app.route("/customer/home")
 @customer_required
 def customer_home():
@@ -217,10 +205,6 @@ def customer_home():
         ORDER BY f.departure_date, f.departure_time""", (session["username"],))
     return render_template("customer_home.html", name=customer["name"], flights=flights)
 
-
-# ------------------------------------------------------------------
-# Staff home: the airline's flights in the next 30 days
-# ------------------------------------------------------------------
 @app.route("/staff/home")
 @staff_required
 def staff_home(airline):
