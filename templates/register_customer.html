@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Customer Registration</h1>
+<form method="post">
+  <p><label>Email</label><input type="email" name="email" value="{{ form.email }}" required></p>
+  <p><label>Full name</label><input name="name" value="{{ form.name }}" required></p>
+  <p><label>Password</label><input type="password" name="password" required></p>
+  <p><label>Building number</label><input name="building_num" value="{{ form.building_num }}"></p>
+  <p><label>Street</label><input name="street" value="{{ form.street }}"></p>
+  <p><label>City</label><input name="city" value="{{ form.city }}"></p>
+  <p><label>State</label><input name="state" value="{{ form.state }}"></p>
+  <p><label>Phone</label><input name="phone_num" value="{{ form.phone_num }}"></p>
+  <p><label>Passport number</label><input name="passport_num" value="{{ form.passport_num }}"></p>
+  <p><label>Passport expiration</label><input type="date" name="passport_expiration" value="{{ form.passport_expiration }}"></p>
+  <p><label>Passport country</label><input name="passport_country" value="{{ form.passport_country }}"></p>
+  <p><label>Date of birth</label><input type="date" name="date_of_birth" value="{{ form.date_of_birth }}"></p>
+  <p><button type="submit">Register</button></p>
+</form>
+{% endblock %}

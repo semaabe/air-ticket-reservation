@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Search Future Flights</h1>
+<form method="get" action="{{ url_for('index') }}">
+  <p><label>From (city or airport)</label><input name="source" value="{{ form.source }}" required></p>
+  <p><label>To (city or airport)</label><input name="dest" value="{{ form.dest }}" required></p>
+  <p><label>Departure date</label><input type="date" name="dep_date" value="{{ form.dep_date }}" required></p>
+  <p><label>Return date (optional)</label><input type="date" name="ret_date" value="{{ form.ret_date }}"></p>
+  <p><button type="submit">Search</button></p>
+</form>
+{% if outbound is not none %}
+  <h2>Outbound flights</h2>
+  {% with flights = outbound %}{% include "_flights_table.html" %}{% endwith %}
+{% endif %}
+{% if returning is not none %}
+  <h2>Return flights</h2>
+  {% with flights = returning %}{% include "_flights_table.html" %}{% endwith %}
+{% endif %}
+{% endblock %}

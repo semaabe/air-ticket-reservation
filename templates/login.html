@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Login</h1>
+<form method="post">
+  <p><label>I am a</label>
+    <select name="role"><option value="customer">Customer</option><option value="staff">Airline Staff</option></select></p>
+  <p><label>Username / email</label><input name="username" required></p>
+  <p><label>Password</label><input type="password" name="password" required></p>
+  <p><button type="submit">Log in</button></p>
+</form>
+<p>Customers log in with their email address. Staff log in with their username.</p>
+{% endblock %}

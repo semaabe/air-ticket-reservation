@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ airline }} Staff Home</h1>
+<h2>Flights in the next 30 days</h2>
+{% if flights %}
+<table>
+  <tr><th>Flight</th><th>Airplane</th><th>From</th><th>To</th><th>Departs</th><th>Price</th><th>Status</th></tr>
+  {% for f in flights %}
+  <tr><td>{{ f.flight_number }}</td><td>{{ f.ap_id }}</td><td>{{ f.departure_airport }}</td>
+      <td>{{ f.arrival_airport }}</td><td>{{ f.departure_date }} {{ f.departure_time }}</td>
+      <td>${{ f.base_price }}</td><td>{{ f.status }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}<p>No flights in the next 30 days.</p>{% endif %}
+<h2>What would you like to do?</h2>
+<ul>
+  <li>View flights by date range / airport (coming soon)</li>
+  <li>Create a new flight (coming soon)</li>
+  <li>Change flight status (coming soon)</li>
+  <li>Add an airplane (coming soon)</li>
+  <li>View flight ratings (coming soon)</li>
+  <li>View ticket sales reports (coming soon)</li>
+</ul>
+{% endblock %}

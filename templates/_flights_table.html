@@ -1,0 +1,15 @@
+{% if flights %}
+<table>
+  <tr><th>Flight</th><th>Airline</th><th>From</th><th>To</th><th>Departs</th><th>Arrives</th><th>Price</th><th>Status</th></tr>
+  {% for f in flights %}
+  <tr>
+    <td>{{ f.flight_number }}</td><td>{{ f.airline_name }}</td>
+    <td>{{ f.departure_airport }} ({{ f.dep_city }})</td><td>{{ f.arrival_airport }} ({{ f.arr_city }})</td>
+    <td>{{ f.departure_date }} {{ f.departure_time }}</td><td>{{ f.arrival_date }} {{ f.arrival_time }}</td>
+    <td>${{ f.base_price }}</td><td>{{ f.status }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No matching future flights.</p>
+{% endif %}

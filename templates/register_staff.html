@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Airline Staff Registration</h1>
+<form method="post">
+  <p><label>Username</label><input name="username" value="{{ form.username }}" required></p>
+  <p><label>Password</label><input type="password" name="password" required></p>
+  <p><label>Airline</label>
+    <select name="airline_name" required>
+      {% for a in airlines %}<option {% if form.airline_name == a.airline_name %}selected{% endif %}>{{ a.airline_name }}</option>{% endfor %}
+    </select></p>
+  <p><label>First name</label><input name="f_name" value="{{ form.f_name }}" required></p>
+  <p><label>Last name</label><input name="l_name" value="{{ form.l_name }}" required></p>
+  <p><label>Email</label><input type="email" name="email" value="{{ form.email }}" required></p>
+  <p><label>Date of birth</label><input type="date" name="date_of_birth" value="{{ form.date_of_birth }}" required></p>
+  <p><label>Phone number</label><input name="phone_number" value="{{ form.phone_number }}"></p>
+  <p><button type="submit">Register</button></p>
+</form>
+{% endblock %}
