@@ -1,24 +1,40 @@
 {% extends "base.html" %}
 {% block content %}
 <h1>{{ airline }} Staff Home</h1>
-<h2>Flights in the next 30 days</h2>
+<h2>{% if form.get('start_date') or form.get('end_date') or form.get('source') or form.get('dest') %}
+  Flights matching filters
+{% else %}
+  Flights in the next 30 days
+{% endif %}</h2>
+<form method="get" action="{{ url_for('staff_home') }}">
+  <p><label>Start date</label><input type="date" name="start_date" value="{{ form.get('start_date', '') }}"></p>
+  <p><label>End date</label><input type="date" name="end_date" value="{{ form.get('end_date', '') }}"></p>
+  <p><label>From (city or airport)</label><input name="source" value="{{ form.get('source', '') }}"></p>
+  <p><label>To (city or airport)</label><input name="dest" value="{{ form.get('dest', '') }}"></p>
+  <p><button type="submit">View flights</button></p>
+</form>
 {% if flights %}
 <table>
-  <tr><th>Flight</th><th>Airplane</th><th>From</th><th>To</th><th>Departs</th><th>Price</th><th>Status</th></tr>
+  <tr><th>Flight</th><th>Airplane</th><th>From</th><th>To</th><th>Departs</th><th>Price</th><th>Customers</th><th>Status</th></tr>
   {% for f in flights %}
-  <tr><td>{{ f.flight_number }}</td><td>{{ f.ap_id }}</td><td>{{ f.departure_airport }}</td>
-      <td>{{ f.arrival_airport }}</td><td>{{ f.departure_date }} {{ f.departure_time }}</td>
-      <td>${{ f.base_price }}</td><td>{{ f.status }}</td></tr>
+  <tr>
+    <td>{{ f.flight_number }}</td><td>{{ f.ap_id }}</td>
+    <td>{{ f.departure_airport }} ({{ f.dep_city }})</td>
+    <td>{{ f.arrival_airport }} ({{ f.arr_city }})</td>
+    <td>{{ f.departure_date }} {{ f.departure_time }}</td>
+    <td>${{ f.base_price }}</td><td>{{ f.customers or 'None' }}</td>
+    <td>{{ f.status }}
+      <form method="post" action="{{ url_for('staff_change_status') }}">
+        <input type="hidden" name="flight_number" value="{{ f.flight_number }}">
+        <select name="status">
+          <option value="on-time" {% if f.status == 'on-time' %}selected{% endif %}>On-time</option>
+          <option value="delayed" {% if f.status == 'delayed' %}selected{% endif %}>Delayed</option>
+        </select>
+        <button type="submit">Update</button>
+      </form>
+    </td>
+  </tr>
   {% endfor %}
 </table>
-{% else %}<p>No flights in the next 30 days.</p>{% endif %}
-<h2>What would you like to do?</h2>
-<ul>
-  <li>View flights by date range / airport (coming soon)</li>
-  <li>Create a new flight (coming soon)</li>
-  <li>Change flight status (coming soon)</li>
-  <li>Add an airplane (coming soon)</li>
-  <li>View flight ratings (coming soon)</li>
-  <li>View ticket sales reports (coming soon)</li>
-</ul>
+{% else %}<p>No matching flights.</p>{% endif %}
 {% endblock %}

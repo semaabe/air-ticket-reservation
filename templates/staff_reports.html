@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Ticket Sales for {{ airline }}</h1>
+<form method="get">
+  <p><label>Report period</label>
+    <select name="period" id="period">
+      <option value="month" {% if period == 'month' %}selected{% endif %}>Last month</option>
+      <option value="year" {% if period == 'year' %}selected{% endif %}>Last year</option>
+      <option value="custom" {% if period == 'custom' %}selected{% endif %}>Custom dates</option>
+    </select></p>
+  <p><label>Start date</label><input type="date" name="start_date" value="{{ start_date }}"></p>
+  <p><label>End date</label><input type="date" name="end_date" value="{{ end_date }}"></p>
+  <p><button type="submit">Show report</button></p>
+</form>
+<p>Tickets sold from {{ start_date }} through {{ end_date }}: <strong>{{ totals.tickets_sold }}</strong></p>
+<h2>Tickets sold by month</h2>
+{% if months %}
+<table>
+  <tr><th>Month</th><th>Tickets sold</th></tr>
+  {% for month in months %}
+  <tr><td>{{ month.month }}</td><td>{{ month.tickets_sold }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No tickets were sold in this period.</p>
+{% endif %}
+{% endblock %}

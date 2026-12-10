@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Airplanes for {{ airline }}</h1>
+<h2>Add airplane</h2>
+<form method="post">
+  <p><label>Airplane ID</label><input name="ap_id" maxlength="20" value="{{ form.get('ap_id', '') }}" required></p>
+  <p><label>Seats</label><input type="number" name="seat_num" min="1" value="{{ form.get('seat_num', '') }}" required></p>
+  <p><label>Manufacturer</label><input name="manufacturer" maxlength="50" value="{{ form.get('manufacturer', '') }}"></p>
+  <p><label>Age in years</label><input type="number" name="age" min="0" value="{{ form.get('age', '') }}"></p>
+  <p><button type="submit">Add airplane</button></p>
+</form>
+<h2>Airplanes owned by {{ airline }}</h2>
+{% if airplanes %}
+<table>
+  <tr><th>ID</th><th>Seats</th><th>Manufacturer</th><th>Age</th></tr>
+  {% for airplane in airplanes %}
+  <tr><td>{{ airplane.ap_id }}</td><td>{{ airplane.seat_num }}</td>
+      <td>{{ airplane.manufacturer or '' }}</td><td>{{ airplane.age if airplane.age is not none else '' }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No airplanes have been added.</p>
+{% endif %}
+{% endblock %}

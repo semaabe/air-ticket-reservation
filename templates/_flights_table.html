@@ -1,12 +1,16 @@
 {% if flights %}
 <table>
-  <tr><th>Flight</th><th>Airline</th><th>From</th><th>To</th><th>Departs</th><th>Arrives</th><th>Price</th><th>Status</th></tr>
+  <tr><th>Flight</th><th>Airline</th><th>From</th><th>To</th><th>Departs</th><th>Arrives</th><th>Price</th><th>Status</th>
+    {% if session.role == 'customer' %}<th>Ticket</th>{% endif %}</tr>
   {% for f in flights %}
   <tr>
     <td>{{ f.flight_number }}</td><td>{{ f.airline_name }}</td>
     <td>{{ f.departure_airport }} ({{ f.dep_city }})</td><td>{{ f.arrival_airport }} ({{ f.arr_city }})</td>
     <td>{{ f.departure_date }} {{ f.departure_time }}</td><td>{{ f.arrival_date }} {{ f.arrival_time }}</td>
     <td>${{ f.base_price }}</td><td>{{ f.status }}</td>
+    {% if session.role == 'customer' %}
+      <td><a href="{{ url_for('customer_purchase', airline_name=f.airline_name, flight_number=f.flight_number) }}">Purchase</a></td>
+    {% endif %}
   </tr>
   {% endfor %}
 </table>

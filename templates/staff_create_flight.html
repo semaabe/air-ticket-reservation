@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Create Flight</h1>
+<form method="post">
+  <p><label>Flight number</label><input name="flight_number" maxlength="10" value="{{ form.get('flight_number', '') }}" required></p>
+  <p><label>Airplane</label>
+    <select name="ap_id" required>
+      {% for airplane in airplanes %}
+      <option value="{{ airplane.ap_id }}" {% if form.get('ap_id') == airplane.ap_id %}selected{% endif %}>{{ airplane.ap_id }}</option>
+      {% endfor %}
+    </select></p>
+  <p><label>Departure airport</label>
+    <select name="departure_airport" required>
+      {% for airport in airports %}
+      <option value="{{ airport.name }}" {% if form.get('departure_airport') == airport.name %}selected{% endif %}>{{ airport.name }} - {{ airport.city }}</option>
+      {% endfor %}
+    </select></p>
+  <p><label>Arrival airport</label>
+    <select name="arrival_airport" required>
+      {% for airport in airports %}
+      <option value="{{ airport.name }}" {% if form.get('arrival_airport') == airport.name %}selected{% endif %}>{{ airport.name }} - {{ airport.city }}</option>
+      {% endfor %}
+    </select></p>
+  <p><label>Departure date</label><input type="date" name="departure_date" value="{{ form.get('departure_date', '') }}" required></p>
+  <p><label>Departure time</label><input type="time" name="departure_time" value="{{ form.get('departure_time', '') }}" required></p>
+  <p><label>Arrival date</label><input type="date" name="arrival_date" value="{{ form.get('arrival_date', '') }}" required></p>
+  <p><label>Arrival time</label><input type="time" name="arrival_time" value="{{ form.get('arrival_time', '') }}" required></p>
+  <p><label>Base price</label><input type="number" step="0.01" min="0" name="base_price" value="{{ form.get('base_price', '') }}" required></p>
+  <p><button type="submit">Create flight</button></p>
+</form>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>My Flights</h1>
+<form method="get">
+  <p><label>Start date</label><input type="date" name="start_date" value="{{ form.get('start_date', '') }}"></p>
+  <p><label>End date</label><input type="date" name="end_date" value="{{ form.get('end_date', '') }}"></p>
+  <p><label>From (city or airport)</label><input name="source" value="{{ form.get('source', '') }}"></p>
+  <p><label>To (city or airport)</label><input name="dest" value="{{ form.get('dest', '') }}"></p>
+  <p><button type="submit">Search my flights</button></p>
+</form>
+{% if flights %}
+<table>
+  <tr><th>Ticket</th><th>Flight</th><th>Airline</th><th>From</th><th>To</th><th>Departs</th><th>Status</th></tr>
+  {% for f in flights %}
+  <tr>
+    <td>{{ f.ticket_id }}</td><td>{{ f.flight_number }}</td><td>{{ f.airline_name }}</td>
+    <td>{{ f.departure_airport }} ({{ f.dep_city }})</td>
+    <td>{{ f.arrival_airport }} ({{ f.arr_city }})</td>
+    <td>{{ f.departure_date }} {{ f.departure_time }}</td><td>{{ f.status }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No matching flights.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Purchase Ticket</h1>
+<p>Flight {{ flight.flight_number }} on {{ flight.airline_name }}</p>
+<p>{{ flight.departure_airport }} to {{ flight.arrival_airport }},
+   {{ flight.departure_date }} {{ flight.departure_time }}</p>
+<p>Price: ${{ flight.base_price }}</p>
+<form method="post">
+  <input type="hidden" name="airline_name" value="{{ flight.airline_name }}">
+  <input type="hidden" name="flight_number" value="{{ flight.flight_number }}">
+  <p><label>Card type</label>
+    <select name="card_type" required>
+      <option value="credit">Credit</option><option value="debit">Debit</option>
+    </select></p>
+  <p><label>Card number</label><input name="card_num" inputmode="numeric" required></p>
+  <p><label>Name on card</label><input name="card_name" maxlength="100" required></p>
+  <p><label>Expiration date</label><input type="date" name="expiration_date" required></p>
+  <p><button type="submit">Pay and purchase</button></p>
+</form>
+<p>The card security code is not requested or stored.</p>
+{% endblock %}

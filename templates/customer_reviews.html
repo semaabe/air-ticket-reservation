@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Review Past Flights</h1>
+{% if flights %}
+<table>
+  <tr><th>Flight</th><th>Airline</th><th>Route</th><th>Departed</th><th>Your review</th></tr>
+  {% for f in flights %}
+  <tr>
+    <td>{{ f.flight_number }}</td><td>{{ f.airline_name }}</td>
+    <td>{{ f.departure_airport }} to {{ f.arrival_airport }}</td>
+    <td>{{ f.departure_date }} {{ f.departure_time }}</td>
+    <td>
+      {% if f.rating %}
+        <p>{{ f.rating }} / 5 — {{ f.comment or '' }}</p>
+      {% else %}
+        <form method="post">
+          <input type="hidden" name="flight_number" value="{{ f.flight_number }}">
+          <p><label>Rating</label>
+            <select name="rating" required>
+              {% for number in range(1, 6) %}
+              <option value="{{ number }}">{{ number }}</option>
+              {% endfor %}
+            </select></p>
+          <p><label>Comment</label><textarea name="comment" maxlength="500"></textarea></p>
+          <button type="submit">Save review</button>
+        </form>
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>You have no past flights to review.</p>
+{% endif %}
+{% endblock %}

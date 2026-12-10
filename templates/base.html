@@ -16,12 +16,18 @@
 </head>
 <body>
   <nav>
-    <a href="{{ url_for('index') }}">Home / Search</a>
+    <a href="{{ url_for('index') }}">Search Future Flights</a>
     {% if session.role == 'customer' %}
       <a href="{{ url_for('customer_home') }}">My Home</a>
+      <a href="{{ url_for('customer_flights') }}">My Flights</a>
+      <a href="{{ url_for('customer_reviews') }}">Reviews</a>
       <a href="{{ url_for('logout') }}">Logout ({{ session.username }})</a>
     {% elif session.role == 'staff' %}
       <a href="{{ url_for('staff_home') }}">Staff Home</a>
+      <a href="{{ url_for('staff_create_flight') }}">Create Flight</a>
+      <a href="{{ url_for('staff_airplanes') }}">Airplanes</a>
+      <a href="{{ url_for('staff_ratings') }}">Ratings</a>
+      <a href="{{ url_for('staff_reports') }}">Reports</a>
       <a href="{{ url_for('logout') }}">Logout ({{ session.username }})</a>
     {% else %}
       <a href="{{ url_for('login') }}">Login</a>

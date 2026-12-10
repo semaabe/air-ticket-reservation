@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Flight Ratings for {{ airline }}</h1>
+{% if ratings %}
+<table>
+  <tr><th>Flight</th><th>Departed</th><th>Average rating</th><th>Customer</th><th>Rating</th><th>Comment</th></tr>
+  {% for review in ratings %}
+  <tr>
+    <td>{{ review.flight_number }}</td>
+    <td>{{ review.departure_date }} {{ review.departure_time }}</td>
+    <td>{{ '%.1f'|format(review.average_rating) if review.average_rating is not none else 'No ratings' }}</td>
+    <td>{{ review.email or '' }}</td><td>{{ review.rating or '' }}</td>
+    <td>{{ review.comment or '' }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No flights or reviews yet.</p>
+{% endif %}
+{% endblock %}
