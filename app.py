@@ -60,13 +60,16 @@ def customer_required(view):
     @wraps(view)
     def wrapped(*args, **kwargs):
         email = session.get("username")
+
         if session.get("role") != "customer" or not email:
             flash("Please log in as a customer first.")
             return redirect(url_for("login"))
+        
         if not query("SELECT email FROM Customer WHERE email = %s", (email,), one=True):
             session.clear()
             flash("Your account could not be found. Please log in again.")
             return redirect(url_for("login"))
+        
         return view(*args, **kwargs)
     return wrapped
 
@@ -211,10 +214,13 @@ def index():
 def register_customer():
     if request.method != "POST":
         return render_template("register_customer.html", form={})
+    
     f = request.form
+
     if query("SELECT email FROM Customer WHERE email = %s", (f["email"],), one=True):
         flash("An account with that email already exists.")
         return render_template("register_customer.html", form=f)
+    
     execute("""
         INSERT INTO Customer (email, name, password, building_num, street, city, state,
                               phone_num, passport_num, passport_expiration,
@@ -224,6 +230,7 @@ def register_customer():
           f["street"], f["city"], f["state"], f["phone_num"], f["passport_num"],
           f["passport_expiration"] or None, f["passport_country"],
           f["date_of_birth"] or None))
+    
     flash("Registration successful. Please log in.")
     return redirect(url_for("login"))
 
@@ -231,17 +238,22 @@ def register_customer():
 @app.route("/register/staff", methods=["GET", "POST"])
 def register_staff():
     airlines = query("SELECT airline_name FROM Airline ORDER BY airline_name")
+
     if request.method != "POST":
         return render_template("register_staff.html", airlines=airlines, form={})
+    
     f = request.form
+
     if query("SELECT as_username FROM Airline_Staff WHERE as_username = %s",
              (f["username"],), one=True):
         flash("That username is already taken.")
         return render_template("register_staff.html", airlines=airlines, form=f)
+    
     if not query("SELECT airline_name FROM Airline WHERE airline_name = %s",
                  (f["airline_name"],), one=True):
         flash("That airline does not exist.")
         return render_template("register_staff.html", airlines=airlines, form=f)
+    
     execute("""
         INSERT INTO Airline_Staff (as_username, airline_name, email, password,
                                    f_name, l_name, date_of_birth)
@@ -249,9 +261,11 @@ def register_staff():
     """, (f["username"], f["airline_name"], f["email"], md5(f["password"]),
           f["f_name"], f["l_name"], f["date_of_birth"]))
     phone = f.get("phone_number", "").strip()
+
     if phone:
         execute("INSERT INTO Staff_Phone (as_username, phone_number) VALUES (%s, %s)",
                 (f["username"], phone))
+        
     flash("Registration successful. Please log in.")
     return redirect(url_for("login"))
 
@@ -260,6 +274,7 @@ def register_staff():
 def login():
     if request.method != "POST":
         return render_template("login.html")
+    
     role = request.form.get("role")
     username = request.form.get("username", "").strip()
     password = md5(request.form.get("password", ""))
@@ -272,9 +287,11 @@ def login():
                      (username, password), one=True)
     else:
         user = None
+
     if not user:
         flash("Login failed: wrong username or password.")
         return render_template("login.html")
+    
     session.clear()
     session["username"] = username
     session["role"] = role
@@ -292,6 +309,7 @@ def logout():
 def customer_home():
     customer = query("SELECT name FROM Customer WHERE email = %s",
                      (session["username"],), one=True)
+    
     flights = query("""
         SELECT ticket_id, flight_number, airline_name, departure_airport,
                arrival_airport, departure_date, departure_time, status
@@ -299,6 +317,7 @@ def customer_home():
         WHERE email = %s AND TIMESTAMP(departure_date, departure_time) > NOW()
         ORDER BY departure_date, departure_time
     """, (session["username"],))
+
     return render_template("customer_home.html", name=customer["name"], flights=flights)
 
 
@@ -318,11 +337,13 @@ def customer_flights():
 
     conditions = ["email = %s"]
     params = [session["username"]]
+
     if start_date or end_date:
         conditions.append("f.departure_date BETWEEN %s AND %s")
         params.extend([start_date or "1000-01-01", end_date or "9999-12-31"])
     else:
         conditions.append("TIMESTAMP(f.departure_date, f.departure_time) > NOW()")
+        
     if source:
         conditions.append("(f.departure_airport = %s OR da.dep_city = %s)")
         params.extend([source, source])
